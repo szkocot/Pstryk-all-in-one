@@ -4,7 +4,7 @@ import unittest
 from datetime import datetime, timezone
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, MagicMock
 
 
 def _install_homeassistant_dt_stub() -> None:
@@ -71,6 +71,26 @@ api_module = module_from_spec(SPEC)
 sys.modules["custom_components.pstryk_aio.api"] = api_module
 SPEC.loader.exec_module(api_module)
 PstrykApiClientApiKey = api_module.PstrykApiClientApiKey
+
+
+class PstrykRequestLoggingTests(unittest.IsolatedAsyncioTestCase):
+    async def test_authenticated_request_does_not_log_api_key(self) -> None:
+        api_key = "unit-test-key"
+        session = MagicMock()
+        response = session.request.return_value.__aenter__.return_value
+        response.status = 200
+        response.raise_for_status = MagicMock()
+        response.headers = {"Content-Type": "application/json"}
+        response.text = AsyncMock(return_value='{"frames": []}')
+        response.json = AsyncMock(return_value={"frames": []})
+
+        client = PstrykApiClientApiKey(api_key, session)
+        with self.assertLogs(api_module.__name__, level="DEBUG") as logs:
+            result = await client._request("GET", "/unit-test")
+
+        self.assertEqual(result, {"frames": []})
+        self.assertEqual(session.request.call_args.kwargs["headers"]["Authorization"], api_key)
+        self.assertFalse(any(api_key in message for message in logs.output), "API key appeared in logs")
 
 
 class ProsumerPricingUnifiedMetricsTests(unittest.IsolatedAsyncioTestCase):
