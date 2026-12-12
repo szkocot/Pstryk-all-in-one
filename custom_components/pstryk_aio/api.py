@@ -111,7 +111,7 @@ class PstrykApiClientApiKey:
         request_headers = API_REQUEST_HEADERS.copy()
         request_headers["Authorization"] = self._api_key
 
-        _LOGGER.debug(f"Wysyłanie żądania (API Key in Authorization): {method} {full_url}, params: {params}, headers: {request_headers}")
+        _LOGGER.debug("Wysyłanie żądania: %s %s, params: %s", method, full_url, params)
         response_text_for_error_log = ""
 
         try:

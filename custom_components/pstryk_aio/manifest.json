@@ -10,8 +10,6 @@
   "documentation": "https://github.com/szkocot/Pstryk-all-in-one",
   "iot_class": "cloud_polling",
   "issue_tracker": "https://github.com/szkocot/Pstryk-all-in-one/issues",
-  "requirements": [
-    "aiohttp>=3.9.0"
-  ],
-  "version": "0.2.0"
+  "requirements": [],
+  "version": "0.2.1"
 }
