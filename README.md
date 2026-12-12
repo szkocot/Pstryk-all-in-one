@@ -17,6 +17,8 @@ Integracja Home Assistant dla serwisu Pstryk.pl, zapewniająca dostęp do danych
 
 ## Instalacja
 
+Integracja korzysta z biblioteki `aiohttp` dostarczanej przez Home Assistant Core. Aktualizuj Home Assistant, aby otrzymywać poprawki bezpieczeństwa tej biblioteki.
+
 ### Zalecana metoda (HACS)
 
 1.  Upewnij się, że masz zainstalowany HACS.
